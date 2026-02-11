@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,16 +11,13 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
     <!-- Babel for JSX -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
+    
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
         /* עיצוב מותאם לסליידרים כדי להבטיח נראות בכל הדפדפנים */
         input[type=range] {
-            -webkit-appearance: none;
-            /* ביטול עיצוב ברירת מחדל */
+            -webkit-appearance: none; /* ביטול עיצוב ברירת מחדל */
             width: 100%;
             background: transparent;
         }
@@ -38,7 +34,7 @@
             background: #e2e8f0;
             border-radius: 9999px;
         }
-
+        
         /* עיצוב המסלול (Track) - פיירפוקס */
         input[type=range]::-moz-range-track {
             width: 100%;
@@ -56,12 +52,10 @@
             background: #2563eb;
             cursor: pointer;
             -webkit-appearance: none;
-            margin-top: -8px;
-            /* מרכוז אנכי בכרום */
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            margin-top: -8px; /* מרכוז אנכי בכרום */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
             border: 2px solid white;
         }
-
         .slider-blue::-moz-range-thumb {
             height: 24px;
             width: 24px;
@@ -69,7 +63,7 @@
             border-radius: 50%;
             background: #2563eb;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
             border: 2px solid white;
         }
 
@@ -82,10 +76,9 @@
             cursor: pointer;
             -webkit-appearance: none;
             margin-top: -8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
             border: 2px solid white;
         }
-
         .slider-orange::-moz-range-thumb {
             height: 24px;
             width: 24px;
@@ -93,7 +86,7 @@
             border-radius: 50%;
             background: #f59e0b;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
             border: 2px solid white;
         }
 
@@ -106,10 +99,9 @@
             cursor: pointer;
             -webkit-appearance: none;
             margin-top: -8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
             border: 2px solid white;
         }
-
         .slider-green::-moz-range-thumb {
             height: 24px;
             width: 24px;
@@ -117,12 +109,12 @@
             border-radius: 50%;
             background: #16a34a;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
             border: 2px solid white;
         }
+
     </style>
 </head>
-
 <body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
 
     <div id="root" class="w-full max-w-4xl"></div>
@@ -133,25 +125,37 @@
         // Icons as SVG components
         const ArrowUpDownIcon = () => (
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600">
-                <path d="m21 16-4 4-4-4" /><path d="M17 20V4" /><path d="m3 8 4-4 4 4" /><path d="M7 4v16" />
+                <path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>
             </svg>
         );
-
+        
         const DiameterIcon = () => (
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-orange-500">
-                <circle cx="12" cy="12" r="10" /><path d="M5 12h14" />
+             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-orange-500">
+                <circle cx="12" cy="12" r="10"/><path d="M5 12h14"/>
             </svg>
         );
 
         const UserIcon = () => (
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-green-600">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
             </svg>
         );
 
         const InfoIcon = () => (
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
+                <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+        );
+        
+        const EyeIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+        );
+        
+        const SideIcon = () => (
+             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="12" x2="12" y1="3" y2="21"/>
             </svg>
         );
 
@@ -159,28 +163,30 @@
             // קבועים (בסנטימטרים)
             const CEILING_HEIGHT = 250;
             const ISLAND_HEIGHT = 90;
-            const ISLAND_WIDTH = 300;
-
+            const ISLAND_LENGTH = 300; // אורך האי
+            const ISLAND_DEPTH = 100; // רוחב האי
+            
             // State
             const [lightDistanceAboveIsland, setLightDistanceAboveIsland] = useState(90);
             const [userHeight, setUserHeight] = useState(190);
             const [lightDiameter, setLightDiameter] = useState(30);
+            const [viewMode, setViewMode] = useState('front'); // 'front' or 'side'
 
             // חישובים נגזרים
             const eyeLevel = userHeight - 12; // בערך 12 ס"מ מתחת לקודקוד
             const lightBottomFromFloor = ISLAND_HEIGHT + lightDistanceAboveIsland;
-
+            
             // המרת סנטימטרים לפיקסלים
             // קנה מידה דינמי: נשתמש ב-1.5 או 2 בהתאם למסך, כאן נקבע קבוע ל-2 לנוחות
-            const scale = 1.8;
+            const scale = 1.8; 
             const toPx = (cm) => cm * scale;
-
+            
             // המרה לקואורדינטות SVG (ציר Y הפוך)
             const floorY = toPx(CEILING_HEIGHT + 20); // קצת רווח מלמעלה
             const getY = (heightFromFloor) => floorY - toPx(heightFromFloor);
 
-            // חישוב מיקומי המנורות (4 מנורות)
-            const sectionWidth = ISLAND_WIDTH / 4;
+            // חישוב מיקומי המנורות (4 מנורות) - למבט חזית
+            const sectionWidth = ISLAND_LENGTH / 4;
             const lightsX = [
                 sectionWidth * 0.5,
                 sectionWidth * 1.5,
@@ -192,6 +198,23 @@
                 <div className="flex flex-col items-center bg-slate-50 rounded-xl w-full shadow-lg overflow-hidden">
                     <div className="bg-white w-full p-6 border-b border-slate-200">
                         <h2 className="text-2xl font-bold text-slate-800 text-center">הדמיית תאורת מטבח אינטראקטיבית</h2>
+                        
+                        {/* בחירת מצב תצוגה */}
+                        <div className="flex justify-center gap-4 mt-6">
+                            <button 
+                                onClick={() => setViewMode('front')}
+                                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold transition-colors ${viewMode === 'front' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                            >
+                                <EyeIcon /> מבט חזית (אורך 300)
+                            </button>
+                            <button 
+                                onClick={() => setViewMode('side')}
+                                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold transition-colors ${viewMode === 'side' ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                            >
+                                <SideIcon /> מבט צד (רוחב 100)
+                            </button>
+                        </div>
+
                         <div className="flex flex-wrap gap-4 justify-center mt-4 text-sm text-slate-600">
                             <div className="flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-full">
                                 <span className="w-3 h-3 bg-blue-500 rounded-full"></span>
@@ -206,118 +229,193 @@
 
                     {/* אזור השרטוט */}
                     <div className="w-full overflow-x-auto overflow-y-hidden flex justify-center bg-white p-4">
-                        <svg
-                            width={toPx(ISLAND_WIDTH + 80)}
-                            height={toPx(CEILING_HEIGHT + 30)}
-                            className="border-b-4 border-slate-300 min-w-[600px]"
+                        <svg 
+                            width={viewMode === 'front' ? toPx(ISLAND_LENGTH + 80) : toPx(ISLAND_DEPTH + 180)} 
+                            height={toPx(CEILING_HEIGHT + 30)} 
+                            className="border-b-4 border-slate-300 transition-all duration-300"
                         >
-                            {/* רקע קיר */}
-                            <rect
-                                x={0}
-                                y={getY(CEILING_HEIGHT)}
-                                width={toPx(ISLAND_WIDTH + 80)}
-                                height={toPx(CEILING_HEIGHT)}
-                                fill="#f8fafc"
+                            {/* רקע קיר - משותף לשני המצבים */}
+                            <rect 
+                                x={0} 
+                                y={getY(CEILING_HEIGHT)} 
+                                width={viewMode === 'front' ? toPx(ISLAND_LENGTH + 80) : toPx(ISLAND_DEPTH + 180)} 
+                                height={toPx(CEILING_HEIGHT)} 
+                                fill="#f8fafc" 
                             />
 
-                            {/* קו תקרה */}
-                            <line
-                                x1={0}
-                                y1={getY(CEILING_HEIGHT)}
-                                x2={toPx(ISLAND_WIDTH + 80)}
-                                y2={getY(CEILING_HEIGHT)}
-                                stroke="#334155"
-                                strokeWidth="4"
+                            {/* קו תקרה - משותף */}
+                            <line 
+                                x1={0} 
+                                y1={getY(CEILING_HEIGHT)} 
+                                x2={viewMode === 'front' ? toPx(ISLAND_LENGTH + 80) : toPx(ISLAND_DEPTH + 180)} 
+                                y2={getY(CEILING_HEIGHT)} 
+                                stroke="#334155" 
+                                strokeWidth="4" 
                             />
+                            
+                            {/* --- מצב מבט חזית (אורך) --- */}
+                            {viewMode === 'front' && (
+                                <>
+                                    {/* אי המטבח */}
+                                    <rect 
+                                        x={toPx(40)} 
+                                        y={getY(ISLAND_HEIGHT)} 
+                                        width={toPx(ISLAND_LENGTH)} 
+                                        height={toPx(ISLAND_HEIGHT)} 
+                                        fill="#cbd5e1" 
+                                        stroke="#64748b"
+                                        strokeWidth="2"
+                                    />
+                                    <text x={toPx(40 + ISLAND_LENGTH/2)} y={getY(ISLAND_HEIGHT/2)} textAnchor="middle" className="text-sm fill-slate-600 font-bold">
+                                        אי (אורך 300 ס"מ)
+                                    </text>
 
-                            {/* אי המטבח */}
-                            <rect
-                                x={toPx(40)}
-                                y={getY(ISLAND_HEIGHT)}
-                                width={toPx(ISLAND_WIDTH)}
-                                height={toPx(ISLAND_HEIGHT)}
-                                fill="#cbd5e1"
-                                stroke="#64748b"
-                                strokeWidth="2"
-                            />
-                            <text x={toPx(40 + ISLAND_WIDTH / 2)} y={getY(ISLAND_HEIGHT / 2)} textAnchor="middle" className="text-sm fill-slate-600 font-bold" style={{ fontSize: '12px' }}>
-                                אי (300 ס"מ)
-                            </text>
+                                    {/* מנורות */}
+                                    {lightsX.map((xPos, index) => {
+                                        const halfWidth = toPx(lightDiameter / 2);
+                                        return (
+                                            <g key={index}>
+                                                <line 
+                                                    x1={toPx(40 + xPos)} 
+                                                    y1={getY(CEILING_HEIGHT)} 
+                                                    x2={toPx(40 + xPos)} 
+                                                    y2={getY(lightBottomFromFloor + 15)} 
+                                                    stroke="#1e293b" 
+                                                    strokeWidth="2" 
+                                                />
+                                                <path 
+                                                    d={`
+                                                        M ${toPx(40 + xPos) - halfWidth} ${getY(lightBottomFromFloor)} 
+                                                        L ${toPx(40 + xPos) + halfWidth} ${getY(lightBottomFromFloor)} 
+                                                        L ${toPx(40 + xPos) + (halfWidth * 0.6)} ${getY(lightBottomFromFloor + 15)} 
+                                                        L ${toPx(40 + xPos) - (halfWidth * 0.6)} ${getY(lightBottomFromFloor + 15)} 
+                                                        Z
+                                                    `} 
+                                                    fill="#fbbf24" 
+                                                    stroke="#b45309"
+                                                    strokeWidth="1"
+                                                />
+                                                <circle cx={toPx(40 + xPos)} cy={getY(lightBottomFromFloor)} r="5" fill="#fef3c7" opacity="0.8" />
+                                            </g>
+                                        );
+                                    })}
 
-                            {/* מנורות */}
-                            {lightsX.map((xPos, index) => {
-                                const halfWidth = toPx(lightDiameter / 2);
-                                return (
-                                    <g key={index}>
-                                        <line
-                                            x1={toPx(40 + xPos)}
-                                            y1={getY(CEILING_HEIGHT)}
-                                            x2={toPx(40 + xPos)}
-                                            y2={getY(lightBottomFromFloor + 15)}
-                                            stroke="#1e293b"
-                                            strokeWidth="2"
-                                        />
-                                        <path
-                                            d={`
-                                                M ${toPx(40 + xPos) - halfWidth} ${getY(lightBottomFromFloor)} 
-                                                L ${toPx(40 + xPos) + halfWidth} ${getY(lightBottomFromFloor)} 
-                                                L ${toPx(40 + xPos) + (halfWidth * 0.6)} ${getY(lightBottomFromFloor + 15)} 
-                                                L ${toPx(40 + xPos) - (halfWidth * 0.6)} ${getY(lightBottomFromFloor + 15)} 
-                                                Z
-                                            `}
-                                            fill="#fbbf24"
-                                            stroke="#b45309"
-                                            strokeWidth="1"
-                                        />
-                                        <circle cx={toPx(40 + xPos)} cy={getY(lightBottomFromFloor)} r="5" fill="#fef3c7" opacity="0.8" />
+                                    {/* הדמות - ממוקמת לצד האי */}
+                                    <g transform={`translate(${toPx(80)}, 0)`}>
+                                        <rect x="-10" y={getY(userHeight - 30)} width="20" height={toPx(userHeight - 30)} fill="#22c55e" opacity="0.6" />
+                                        <circle cx="0" cy={getY(userHeight - 15)} r={toPx(15)} fill="#22c55e" opacity="0.8" />
+                                        <line x1="-15" y1={getY(eyeLevel)} x2="15" y2={getY(eyeLevel)} stroke="black" strokeWidth="2" />
+                                        <text x="25" y={getY(userHeight)} className="text-xs fill-green-700 font-bold">אתה ({userHeight})</text>
                                     </g>
-                                );
-                            })}
 
-                            {/* קו גובה מנורה */}
-                            <line
-                                x1={0}
-                                y1={getY(lightBottomFromFloor)}
-                                x2={toPx(ISLAND_WIDTH + 80)}
-                                y2={getY(lightBottomFromFloor)}
-                                stroke="#ef4444"
-                                strokeWidth="1"
-                                strokeDasharray="5,5"
+                                    {/* מידת גובה מעל האי */}
+                                    <line 
+                                        x1={toPx(20)} 
+                                        y1={getY(ISLAND_HEIGHT)} 
+                                        x2={toPx(20)} 
+                                        y2={getY(lightBottomFromFloor)} 
+                                        stroke="#3b82f6" 
+                                        strokeWidth="2" 
+                                    />
+                                    <text x={toPx(5)} y={getY(ISLAND_HEIGHT + lightDistanceAboveIsland/2)} className="text-xs fill-blue-600 font-bold" style={{writingMode: 'vertical-rl'}}>
+                                        {lightDistanceAboveIsland} ס"מ
+                                    </text>
+                                </>
+                            )}
+
+                            {/* --- מצב מבט צד (רוחב) --- */}
+                            {viewMode === 'side' && (
+                                <>
+                                    {/* אי המטבח - רוחב 100 */}
+                                    <rect 
+                                        x={toPx(40)} 
+                                        y={getY(ISLAND_HEIGHT)} 
+                                        width={toPx(ISLAND_DEPTH)} 
+                                        height={toPx(ISLAND_HEIGHT)} 
+                                        fill="#cbd5e1" 
+                                        stroke="#64748b"
+                                        strokeWidth="2"
+                                    />
+                                    <text x={toPx(40 + ISLAND_DEPTH/2)} y={getY(ISLAND_HEIGHT/2)} textAnchor="middle" className="text-sm fill-slate-600 font-bold">
+                                        אי (רוחב 100)
+                                    </text>
+
+                                    {/* מנורה אחת מרכזית */}
+                                    <g>
+                                        {(() => {
+                                            const xCenter = toPx(40 + ISLAND_DEPTH/2);
+                                            const halfWidth = toPx(lightDiameter / 2);
+                                            return (
+                                                <>
+                                                    <line 
+                                                        x1={xCenter} 
+                                                        y1={getY(CEILING_HEIGHT)} 
+                                                        x2={xCenter} 
+                                                        y2={getY(lightBottomFromFloor + 15)} 
+                                                        stroke="#1e293b" 
+                                                        strokeWidth="2" 
+                                                    />
+                                                    <path 
+                                                        d={`
+                                                            M ${xCenter - halfWidth} ${getY(lightBottomFromFloor)} 
+                                                            L ${xCenter + halfWidth} ${getY(lightBottomFromFloor)} 
+                                                            L ${xCenter + (halfWidth * 0.6)} ${getY(lightBottomFromFloor + 15)} 
+                                                            L ${xCenter - (halfWidth * 0.6)} ${getY(lightBottomFromFloor + 15)} 
+                                                            Z
+                                                        `} 
+                                                        fill="#fbbf24" 
+                                                        stroke="#b45309"
+                                                        strokeWidth="1"
+                                                    />
+                                                    <circle cx={xCenter} cy={getY(lightBottomFromFloor)} r="5" fill="#fef3c7" opacity="0.8" />
+                                                </>
+                                            )
+                                        })()}
+                                    </g>
+
+                                    {/* הדמות - עומדת מחוץ לאי */}
+                                    <g transform={`translate(${toPx(40 + ISLAND_DEPTH + 30)}, 0)`}>
+                                        <rect x="-10" y={getY(userHeight - 30)} width="20" height={toPx(userHeight - 30)} fill="#22c55e" opacity="0.6" />
+                                        <circle cx="0" cy={getY(userHeight - 15)} r={toPx(15)} fill="#22c55e" opacity="0.8" />
+                                        <line x1="-15" y1={getY(eyeLevel)} x2="15" y2={getY(eyeLevel)} stroke="black" strokeWidth="2" />
+                                        <text x="-35" y={getY(userHeight)} className="text-xs fill-green-700 font-bold">אתה</text>
+                                    </g>
+                                    
+                                     {/* מידת גובה מעל האי */}
+                                    <line 
+                                        x1={toPx(20)} 
+                                        y1={getY(ISLAND_HEIGHT)} 
+                                        x2={toPx(20)} 
+                                        y2={getY(lightBottomFromFloor)} 
+                                        stroke="#3b82f6" 
+                                        strokeWidth="2" 
+                                    />
+                                    <text x={toPx(5)} y={getY(ISLAND_HEIGHT + lightDistanceAboveIsland/2)} className="text-xs fill-blue-600 font-bold" style={{writingMode: 'vertical-rl'}}>
+                                        {lightDistanceAboveIsland} ס"מ
+                                    </text>
+                                </>
+                            )}
+
+                            {/* קו גובה מנורה - משותף */}
+                            <line 
+                                x1={0} 
+                                y1={getY(lightBottomFromFloor)} 
+                                x2={viewMode === 'front' ? toPx(ISLAND_LENGTH + 80) : toPx(ISLAND_DEPTH + 180)} 
+                                y2={getY(lightBottomFromFloor)} 
+                                stroke="#ef4444" 
+                                strokeWidth="1" 
+                                strokeDasharray="5,5" 
                             />
-                            <text x={toPx(ISLAND_WIDTH + 45)} y={getY(lightBottomFromFloor) - 5} className="text-xs fill-red-500 font-bold" style={{ fontSize: '12px' }}>
-                                {lightBottomFromFloor}
-                            </text>
-
-                            {/* מידת גובה מעל האי */}
-                            <line
-                                x1={toPx(20)}
-                                y1={getY(ISLAND_HEIGHT)}
-                                x2={toPx(20)}
-                                y2={getY(lightBottomFromFloor)}
-                                stroke="#3b82f6"
-                                strokeWidth="2"
-                            />
-                            <text x={toPx(5)} y={getY(ISLAND_HEIGHT + lightDistanceAboveIsland / 2)} className="text-xs fill-blue-600 font-bold" style={{ writingMode: 'vertical-rl', fontSize: '12px' }}>
-                                {lightDistanceAboveIsland} ס"מ
-                            </text>
-
-                            {/* הדמות */}
-                            <g transform={`translate(${toPx(100)}, 0)`}>
-                                <rect x="-10" y={getY(userHeight - 30)} width="20" height={toPx(userHeight - 30)} fill="#22c55e" opacity="0.6" />
-                                <circle cx="0" cy={getY(userHeight - 15)} r={toPx(15)} fill="#22c55e" opacity="0.8" />
-                                <line x1="-15" y1={getY(eyeLevel)} x2="15" y2={getY(eyeLevel)} stroke="black" strokeWidth="2" />
-                                <text x="25" y={getY(userHeight)} className="text-xs fill-green-700 font-bold" style={{ fontSize: '14px' }}>אתה ({userHeight})</text>
-                            </g>
-
-                            {/* קו גובה ראש */}
-                            <line
-                                x1={0}
-                                y1={getY(userHeight)}
-                                x2={toPx(ISLAND_WIDTH + 80)}
-                                y2={getY(userHeight)}
-                                stroke="#22c55e"
-                                strokeWidth="1"
-                                strokeDasharray="2,2"
+                            
+                            {/* קו גובה ראש - משותף */}
+                            <line 
+                                x1={0} 
+                                y1={getY(userHeight)} 
+                                x2={viewMode === 'front' ? toPx(ISLAND_LENGTH + 80) : toPx(ISLAND_DEPTH + 180)} 
+                                y2={getY(userHeight)} 
+                                stroke="#22c55e" 
+                                strokeWidth="1" 
+                                strokeDasharray="2,2" 
                                 opacity="0.5"
                             />
                         </svg>
@@ -325,25 +423,25 @@
 
                     {/* בקרי שליטה */}
                     <div className="grid md:grid-cols-2 gap-6 w-full p-6 bg-slate-50">
-
+                        
                         {/* בקר מנורה (גובה וקוטר) */}
                         <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200">
                             <h3 className="font-bold mb-4 flex items-center gap-2 text-slate-800">
                                 <ArrowUpDownIcon />
                                 הגדרות מנורה
                             </h3>
-
+                            
                             {/* גובה */}
                             <div className="flex flex-col gap-2 mb-6">
                                 <label className="text-sm font-medium text-slate-700 flex justify-between">
                                     <span>גובה מהאי</span>
                                     <span className="font-bold text-blue-600">{lightDistanceAboveIsland} ס"מ</span>
                                 </label>
-                                <input
-                                    type="range"
-                                    min="60"
-                                    max="110"
-                                    value={lightDistanceAboveIsland}
+                                <input 
+                                    type="range" 
+                                    min="60" 
+                                    max="110" 
+                                    value={lightDistanceAboveIsland} 
                                     onChange={(e) => setLightDistanceAboveIsland(Number(e.target.value))}
                                     className="slider-blue w-full cursor-pointer"
                                 />
@@ -359,11 +457,11 @@
                                     <span className="flex gap-1 items-center"><DiameterIcon /> קוטר המנורה</span>
                                     <span className="font-bold text-orange-500">{lightDiameter} ס"מ</span>
                                 </label>
-                                <input
-                                    type="range"
-                                    min="10"
-                                    max="60"
-                                    value={lightDiameter}
+                                <input 
+                                    type="range" 
+                                    min="10" 
+                                    max="60" 
+                                    value={lightDiameter} 
                                     onChange={(e) => setLightDiameter(Number(e.target.value))}
                                     className="slider-orange w-full cursor-pointer"
                                 />
@@ -384,11 +482,11 @@
                                 <div className="flex justify-between items-center">
                                     <span className="text-2xl font-bold text-green-600">{userHeight} ס"מ</span>
                                 </div>
-                                <input
-                                    type="range"
-                                    min="150"
-                                    max="210"
-                                    value={userHeight}
+                                <input 
+                                    type="range" 
+                                    min="150" 
+                                    max="210" 
+                                    value={userHeight} 
                                     onChange={(e) => setUserHeight(Number(e.target.value))}
                                     className="slider-green w-full cursor-pointer"
                                 />
@@ -399,10 +497,11 @@
 
                     {/* התראות */}
                     <div className="w-full px-6 pb-6">
-                        <div className={`p-4 rounded-md border text-sm flex gap-3 items-start transition-colors duration-300 ${lightBottomFromFloor < userHeight
-                                ? 'bg-red-50 border-red-200 text-red-900'
+                        <div className={`p-4 rounded-md border text-sm flex gap-3 items-start transition-colors duration-300 ${
+                            lightBottomFromFloor < userHeight 
+                                ? 'bg-red-50 border-red-200 text-red-900' 
                                 : 'bg-green-50 border-green-200 text-green-900'
-                            }`}>
+                        }`}>
                             <div className="mt-0.5"><InfoIcon /></div>
                             <div>
                                 {lightBottomFromFloor < userHeight ? (
@@ -431,5 +530,4 @@
         root.render(<App />);
     </script>
 </body>
-
 </html>
